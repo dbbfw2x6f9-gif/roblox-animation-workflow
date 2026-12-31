@@ -1,0 +1,112 @@
+name: Render episode
+
+# Rendering runs here on GitHub Actions (Blender 5.1.2, Eevee, software GL).
+# Trigger manually from the Actions tab, or push a change to render-request.json:
+#   {"episode": "episodes/test_engine", "final": false}
+# Optional repo secrets: ELEVENLABS_API_KEY (natural voices; falls back to
+# free Edge TTS), GOOGLE_API_KEY (Gemini director tools).
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode folder, e.g. episodes/test_engine"
+        required: true
+        default: "episodes/test_engine"
+      final:
+        description: "Final 1080x1920 render + publish bundle"
+        type: boolean
+        default: false
+  push:
+    paths:
+      - "render-request.json"
+      - ".github/workflows/render.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve render request
+        id: req
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "episode=${{ inputs.episode }}" >> "$GITHUB_OUTPUT"
+            echo "final=${{ inputs.final }}" >> "$GITHUB_OUTPUT"
+          else
+            EP=$(python3 -c "import json;print(json.load(open('render-request.json')).get('episode','episodes/test_engine'))")
+            FIN=$(python3 -c "import json;print(str(json.load(open('render-request.json')).get('final',False)).lower())")
+            echo "episode=$EP" >> "$GITHUB_OUTPUT"
+            echo "final=$FIN" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: System libraries for headless Blender/Eevee
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libxkbcommon0 libsm6 \
+            libxrender1 libxfixes3 libxi6 libxrandr2 libxxf86vm1 ffmpeg
+
+      - name: Cache Blender 5.1.2
+        id: blender-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/blender-5.1.2-linux-x64
+          key: blender-5.1.2-linux-x64
+
+      - name: Download Blender 5.1.2
+        if: steps.blender-cache.outputs.cache-hit != 'true'
+        run: |
+          curl -L -o /tmp/blender.tar.xz \
+            https://mirrors.ocf.berkeley.edu/blender/release/Blender5.1/blender-5.1.2-linux-x64.tar.xz
+          tar -xf /tmp/blender.tar.xz -C ~
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Verify environment
+        env:
+          BLENDER: /home/runner/blender-5.1.2-linux-x64/blender
+        run: |
+          "$BLENDER" --version | head -1
+          python pipeline/vocab.py > /tmp/vocab.txt && head -5 /tmp/vocab.txt
+          python pipeline/validate.py "${{ steps.req.outputs.episode }}"
+
+      - name: Render episode
+        env:
+          BLENDER: /home/runner/blender-5.1.2-linux-x64/blender
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+        run: |
+          if [ "${{ steps.req.outputs.final }}" = "true" ]; then
+            python pipeline/make.py "${{ steps.req.outputs.episode }}" --final
+          else
+            python pipeline/make.py "${{ steps.req.outputs.episode }}"
+          fi
+
+      - name: Upload render artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ github.run_number }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            episodes/*/out/*.mp4
+            episodes/*/render/contact_sheet.png
+            episodes/*/render/logs/*.log
+            publish/**
