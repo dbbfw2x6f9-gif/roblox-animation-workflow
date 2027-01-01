@@ -482,28 +482,28 @@
           "prop": "paper:NEIGHBOR",
           "mark": "desk",
           "id": "n1",
-          "scale": 2.2,
-          "dx": -1.6,
-          "z": 2.0,
-          "dy": -1.2
+          "scale": 1.1,
+          "dx": -1.1,
+          "z": 1.35,
+          "dy": -0.6
         },
         {
           "prop": "paper:BASEMENT",
           "mark": "desk",
           "id": "n2",
-          "scale": 2.2,
-          "z": 2.0,
+          "scale": 1.1,
+          "z": 1.35,
           "dx": 0,
-          "dy": -1.2
+          "dy": -0.6
         },
         {
           "prop": "paper:NOT ME",
           "mark": "desk",
           "id": "n3",
-          "scale": 2.2,
-          "dx": 1.6,
-          "z": 2.0,
-          "dy": -1.2
+          "scale": 1.1,
+          "dx": 1.1,
+          "z": 1.35,
+          "dy": -0.6
         }
       ],
       "transition": "cut"
@@ -613,7 +613,7 @@
         "shot": "wide",
         "angle": "high",
         "move": "static",
-        "target": "note_pile"
+        "target": "Theo"
       },
       "cast": [
         {
@@ -632,11 +632,13 @@
       "place": [
         {
           "prop": "paper:HUNDREDS",
-          "mark": "bedside",
+          "mark": "center",
           "id": "note_pile",
-          "scale": 3.4,
+          "scale": 3.2,
           "pop_at": 1.2,
-          "dx": 1.9
+          "dx": -1.4,
+          "dy": 0,
+          "z": 0
         }
       ],
       "transition": "flash"
