@@ -141,6 +141,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: prep-${{ github.run_number }}
+          path: ${{ needs.prep.outputs.episode }}
       - name: Render frame chunk
         run: |
           EP="${{ needs.prep.outputs.episode }}"
@@ -201,11 +202,13 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: prep-${{ github.run_number }}
+          path: ${{ needs.prep.outputs.episode }}
       - name: Download chunk artifacts
         uses: actions/download-artifact@v4
         with:
           pattern: chunk-${{ github.run_number }}-*
           merge-multiple: true
+          path: ${{ needs.prep.outputs.episode }}/render
       - name: Merge chunks and edit
         run: |
           EP="${{ needs.prep.outputs.episode }}"
