@@ -4,7 +4,8 @@ Render helper, run on a built episode file:
     blender -b <ep>/<ep>.blend --python pipeline/render.py -- sheet            # one still per shot -> render/sheet/
     blender -b <ep>/<ep>.blend --python pipeline/render.py -- thumb  <frame>   # full-res still -> render/thumb.png
 
-preview = 540x960, few samples (fast check). final = 1080x1920, more samples, raytraced reflections.
+preview = 720x1280, few samples (fast check). final = 1080x1920, more samples, raytraced reflections.
+raw chunk: raw <q> <frame_start> <frame_end> <out_name> renders a frame range (parallel matrix jobs).
 """
 import bpy, os, sys, json
 
@@ -17,7 +18,7 @@ out_dir = os.path.join(ep, "render")
 os.makedirs(out_dir, exist_ok=True)
 
 QUALITY = {
-    "preview": dict(pct=50, samples=2, rt=False),
+    "preview": dict(pct=100, samples=2, rt=False, res=(720, 1280)),
     "final":   dict(pct=100, samples=48, rt=True),
     "sheet":   dict(pct=25, samples=8, rt=False),
     "thumb":   dict(pct=100, samples=64, rt=True),
@@ -26,6 +27,8 @@ QUALITY = {
 
 def apply(q):
     r.resolution_percentage = q["pct"]
+    if q.get("res"):
+        r.resolution_x, r.resolution_y = q["res"]
     try:
         sc.eevee.taa_render_samples = q["samples"]
         sc.eevee.use_raytracing = q["rt"]
@@ -49,7 +52,11 @@ def still(frame, path):
 if mode == "raw":
     q = argv[1] if len(argv) > 1 else "preview"
     apply(QUALITY[q])
-    r.filepath = os.path.join(out_dir, f"raw_{q}.mp4")
+    if len(argv) > 4:  # chunk: frame range + output name
+        sc.frame_start, sc.frame_end = int(argv[2]), int(argv[3])
+        r.filepath = os.path.join(out_dir, argv[4])
+    else:
+        r.filepath = os.path.join(out_dir, f"raw_{q}.mp4")
     print(f"RENDER raw {q} {sc.frame_start}-{sc.frame_end} -> {r.filepath}", flush=True)
     bpy.ops.render.render(animation=True)
     print("DONE", r.filepath, flush=True)
