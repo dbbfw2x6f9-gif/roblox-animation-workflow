@@ -19,9 +19,9 @@ os.makedirs(out_dir, exist_ok=True)
 
 QUALITY = {
     "preview": dict(pct=100, samples=2, rt=False, res=(720, 1280)),
-    "final":   dict(pct=100, samples=48, rt=True),
+    "final":   dict(pct=100, samples=48, rt=False),
     "sheet":   dict(pct=25, samples=8, rt=False),
-    "thumb":   dict(pct=100, samples=64, rt=True),
+    "thumb":   dict(pct=100, samples=64, rt=False),
 }
 
 
@@ -32,9 +32,21 @@ def apply(q):
     try:
         sc.eevee.taa_render_samples = q["samples"]
         sc.eevee.use_raytracing = q["rt"]
-        sc.eevee.shadow_pool_size = "1024"
+        # Speed scheme (Sam 2027-01-01): no GTAO/AO, no shadows, no DOF.
+        # Blender 5.1 Eevee Next has no use_gtao; AO comes from raytracing,
+        # which stays off in every quality above.
+        sc.eevee.use_raytracing = False
+        sc.eevee.use_shadows = False
+        if hasattr(sc.eevee, "use_gtao"):
+            sc.eevee.use_gtao = False
     except Exception:
         pass
+    for ob in bpy.data.objects:
+        if ob.type == "CAMERA":
+            try:
+                ob.data.dof.use_dof = False
+            except Exception:
+                pass
     r.use_motion_blur = False
 
 
