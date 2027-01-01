@@ -73,8 +73,11 @@ def main(ep_dir, quality="preview", no_music=False):
     sc.view_settings.view_transform = "Standard"
     sc.sequencer_colorspace_settings.name = "sRGB"
     sc.render.fps = fps
-    sc.render.resolution_x, sc.render.resolution_y = data.get("resolution", [1080, 1920])
-    sc.render.resolution_percentage = 50 if quality == "preview" else 100
+    if quality == "preview":
+        sc.render.resolution_x, sc.render.resolution_y = 720, 1280
+    else:
+        sc.render.resolution_x, sc.render.resolution_y = data.get("resolution", [1080, 1920])
+    sc.render.resolution_percentage = 100
     sc.frame_start, sc.frame_end = 1, timing["total_frames"]
     se = sc.sequence_editor_create()
     S = se.strips
