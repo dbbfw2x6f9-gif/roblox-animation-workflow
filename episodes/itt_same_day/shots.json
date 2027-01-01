@@ -458,7 +458,7 @@
       "speaker": "narrator",
       "text": "So I compared all three notes side by side.",
       "camera": {
-        "shot": "wide",
+        "shot": "medium",
         "angle": "eye",
         "move": "static",
         "target": "Theo"
@@ -480,27 +480,30 @@
       "place": [
         {
           "prop": "paper:NEIGHBOR",
-          "mark": "center",
+          "mark": "desk",
           "id": "n1",
-          "scale": 2.6,
-          "dx": -1.9,
-          "z": 0.9
+          "scale": 2.2,
+          "dx": -1.6,
+          "z": 2.0,
+          "dy": -1.2
         },
         {
           "prop": "paper:BASEMENT",
-          "mark": "center",
+          "mark": "desk",
           "id": "n2",
-          "scale": 2.6,
-          "z": 0.9,
-          "dx": 0
+          "scale": 2.2,
+          "z": 2.0,
+          "dx": 0,
+          "dy": -1.2
         },
         {
           "prop": "paper:NOT ME",
-          "mark": "center",
+          "mark": "desk",
           "id": "n3",
-          "scale": 2.6,
-          "dx": 1.9,
-          "z": 0.9
+          "scale": 2.2,
+          "dx": 1.6,
+          "z": 2.0,
+          "dy": -1.2
         }
       ],
       "transition": "cut"
@@ -609,8 +612,8 @@
       "camera": {
         "shot": "wide",
         "angle": "high",
-        "move": "pull_out",
-        "target": "Theo"
+        "move": "static",
+        "target": "note_pile"
       },
       "cast": [
         {
@@ -629,11 +632,11 @@
       "place": [
         {
           "prop": "paper:HUNDREDS",
-          "mark": "center",
+          "mark": "bedside",
           "id": "note_pile",
-          "scale": 4.2,
+          "scale": 3.4,
           "pop_at": 1.2,
-          "dx": -0.6
+          "dx": 1.9
         }
       ],
       "transition": "flash"
@@ -674,7 +677,7 @@
       "camera": {
         "shot": "medium",
         "angle": "eye",
-        "move": "pan_right",
+        "move": "static",
         "target": "Theo"
       },
       "cast": [
@@ -704,7 +707,7 @@
       "camera": {
         "shot": "medium",
         "angle": "eye",
-        "move": "push_in",
+        "move": "pull_out",
         "target": "Theo"
       },
       "cast": [
@@ -717,7 +720,8 @@
           "action": "shiver",
           "props": [
             "paper:SAME DAY"
-          ]
+          ],
+          "dx": 0.7
         }
       ],
       "dressing": "night",
@@ -784,5 +788,10 @@
       "forget yesterday",
       "roblox mystery"
     ]
+  },
+  "edit": {
+    "captions": {
+      "size": 92
+    }
   }
 }
