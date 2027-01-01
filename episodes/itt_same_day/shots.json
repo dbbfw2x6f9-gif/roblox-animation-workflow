@@ -1,0 +1,788 @@
+{
+  "episode": "itt_same_day",
+  "format": "in_this_town",
+  "title": "In This Town, Everyone Forgets Yesterday",
+  "logline": "Theo finds warning notes under his bed from yesterday's himself, until he learns he has been repeating the same day for years.",
+  "hook_title": "IN THIS TOWN, WE FORGET YESTERDAY",
+  "fps": 30,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "narrator": "Theo",
+  "music": "tension",
+  "end_text": "SAME DAY AGAIN?",
+  "shots": [
+    {
+      "id": "s01",
+      "set": "street",
+      "speaker": "narrator",
+      "text": "In this town, everyone forgets one thing every morning.",
+      "camera": {
+        "shot": "medium",
+        "angle": "low",
+        "move": "push_in",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Theo",
+          "mark": "sidewalk_b",
+          "facing": "camera",
+          "pose": "explain",
+          "face": "nervous",
+          "action": "talk_still"
+        }
+      ],
+      "emphasis": [
+        "forgets"
+      ],
+      "transition": "cut"
+    },
+    {
+      "id": "s02",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "Yesterday... I can't remember yesterday at all.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Theo",
+          "mark": "bed_sit",
+          "facing": "camera",
+          "pose": "sit",
+          "face": "nervous",
+          "action": "idle"
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "remember"
+      ],
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "Under my bed, I found a note in my handwriting.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Theo",
+          "mark": "bedside",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "surprised",
+          "action": "idle",
+          "props": [
+            "paper:DAY ONE"
+          ]
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "note"
+      ],
+      "transition": "cut"
+    },
+    {
+      "id": "s04",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "It said: \"Do not trust the neighbor.\"",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Theo",
+          "mark": "center",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "worried",
+          "action": "shiver",
+          "props": [
+            "paper:NOT THE NEIGHBOR"
+          ]
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "neighbor"
+      ],
+      "sfx": [
+        {
+          "at": 0.8,
+          "name": "drum_hit"
+        }
+      ],
+      "transition": "flash"
+    },
+    {
+      "id": "s05",
+      "set": "street",
+      "speaker": "narrator",
+      "text": "My neighbor Max waved like nothing was wrong.",
+      "camera": {
+        "shot": "two_shot",
+        "angle": "eye",
+        "move": "static",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Max",
+          "mark": "sidewalk_a",
+          "facing": "Theo",
+          "pose": "wave",
+          "face": "grin",
+          "action": "wave"
+        },
+        {
+          "name": "Theo",
+          "mark": "sidewalk_b",
+          "facing": "Max",
+          "pose": "scared",
+          "face": "nervous",
+          "action": "idle"
+        }
+      ],
+      "emphasis": [
+        "neighbor"
+      ],
+      "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "set": "street",
+      "speaker": "Max",
+      "text": "Morning, Theo! Sleep well last night?",
+      "camera": {
+        "shot": "medium_close",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Max"
+      },
+      "cast": [
+        {
+          "name": "Max",
+          "mark": "sidewalk_a",
+          "facing": "camera",
+          "pose": "explain",
+          "face": "grin",
+          "action": "talk"
+        },
+        {
+          "name": "Theo",
+          "mark": "sidewalk_b",
+          "facing": "Max",
+          "pose": "arms_crossed",
+          "face": "nervous",
+          "action": "idle",
+          "dx": 1.5
+        }
+      ],
+      "emphasis": [
+        "sleep"
+      ],
+      "hold": 0.4,
+      "transition": "cut"
+    },
+    {
+      "id": "s07",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "That night, I hid a new note under my bed.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "pan_right",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Theo",
+          "mark": "desk",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "worried",
+          "action": "idle",
+          "props": [
+            "letter"
+          ]
+        }
+      ],
+      "dressing": "night",
+      "emphasis": [
+        "hid"
+      ],
+      "transition": "fade_black"
+    },
+    {
+      "id": "s08",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "Next morning, the note had changed.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Theo",
+          "mark": "bedside",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "shocked",
+          "action": "surprise_hop",
+          "props": [
+            "paper:DAY TWO"
+          ]
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "changed"
+      ],
+      "sfx": [
+        {
+          "at": 1.2,
+          "name": "pop"
+        }
+      ],
+      "transition": "cut"
+    },
+    {
+      "id": "s09",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "\"Do not open the basement.\"",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Theo",
+          "mark": "center",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "worried",
+          "action": "shiver",
+          "props": [
+            "paper:BASEMENT"
+          ]
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "basement"
+      ],
+      "sfx": [
+        {
+          "at": 0.6,
+          "name": "drum_hit"
+        }
+      ],
+      "hold": 0.5,
+      "transition": "flash"
+    },
+    {
+      "id": "s10",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "I don't even remember having a basement.",
+      "camera": {
+        "shot": "medium",
+        "angle": "low",
+        "move": "push_in",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Theo",
+          "mark": "center",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "worried",
+          "action": "shiver",
+          "props": [
+            "flashlight"
+          ]
+        }
+      ],
+      "dressing": "night",
+      "emphasis": [
+        "basement"
+      ],
+      "transition": "cut"
+    },
+    {
+      "id": "s11",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "But something knocked from behind that door.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "shake",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Theo",
+          "mark": "center",
+          "facing": "camera",
+          "pose": "scared",
+          "face": "shocked",
+          "action": "shiver"
+        }
+      ],
+      "dressing": "night",
+      "emphasis": [
+        "knocked"
+      ],
+      "place": [
+        {
+          "prop": "sign:BASEMENT",
+          "mark": "door",
+          "id": "basement_sign",
+          "scale": 2.0,
+          "dy": 0,
+          "dx": 1.6
+        }
+      ],
+      "fx": [
+        {
+          "type": "shake",
+          "at": 1.0,
+          "dur": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "at": 1.0,
+          "name": "drum_hit"
+        }
+      ],
+      "transition": "flash"
+    },
+    {
+      "id": "s12",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "Third morning. Another note. Another warning.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "static",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Theo",
+          "mark": "bedside",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "nervous",
+          "action": "idle",
+          "props": [
+            "paper:DAY THREE"
+          ]
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "warning"
+      ],
+      "transition": "cut"
+    },
+    {
+      "id": "s13",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "\"Do not trust yesterday's me.\"",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Theo",
+          "mark": "center",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "worried",
+          "action": "shiver",
+          "props": [
+            "paper:NOT ME"
+          ]
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "yesterday's"
+      ],
+      "sfx": [
+        {
+          "at": 0.8,
+          "name": "riser"
+        }
+      ],
+      "hold": 0.6,
+      "transition": "glitch"
+    },
+    {
+      "id": "s14",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "So I compared all three notes side by side.",
+      "camera": {
+        "shot": "wide",
+        "angle": "eye",
+        "move": "static",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Theo",
+          "mark": "desk",
+          "facing": "camera",
+          "pose": "think",
+          "face": "nervous",
+          "action": "look_around"
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "three"
+      ],
+      "place": [
+        {
+          "prop": "paper:NEIGHBOR",
+          "mark": "center",
+          "id": "n1",
+          "scale": 2.6,
+          "dx": -1.9,
+          "z": 0.9
+        },
+        {
+          "prop": "paper:BASEMENT",
+          "mark": "center",
+          "id": "n2",
+          "scale": 2.6,
+          "z": 0.9,
+          "dx": 0
+        },
+        {
+          "prop": "paper:NOT ME",
+          "mark": "center",
+          "id": "n3",
+          "scale": 2.6,
+          "dx": 1.9,
+          "z": 0.9
+        }
+      ],
+      "transition": "cut"
+    },
+    {
+      "id": "s15",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "Same handwriting. Same ink. Same crease.",
+      "camera": {
+        "shot": "close_up",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Theo",
+          "mark": "center",
+          "facing": "camera",
+          "pose": "hands_face",
+          "face": "shocked",
+          "action": "idle"
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "same"
+      ],
+      "hold": 0.4,
+      "transition": "cut"
+    },
+    {
+      "id": "s16",
+      "set": "kitchen",
+      "speaker": "Mom",
+      "text": "You've asked me this every day for years.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Mom"
+      },
+      "cast": [
+        {
+          "name": "Mom",
+          "mark": "table_front",
+          "facing": "camera",
+          "pose": "arms_crossed",
+          "face": "neutral",
+          "action": "talk_still"
+        },
+        {
+          "name": "Theo",
+          "mark": "table_a",
+          "facing": "Mom",
+          "pose": "shocked",
+          "face": "shocked",
+          "action": "idle"
+        }
+      ],
+      "emphasis": [
+        "years"
+      ],
+      "sfx": [
+        {
+          "at": 1.8,
+          "name": "record_scratch"
+        }
+      ],
+      "hold": 0.5,
+      "transition": "cut"
+    },
+    {
+      "id": "s17",
+      "set": "kitchen",
+      "speaker": "narrator",
+      "text": "Years? But I only moved here yesterday...",
+      "camera": {
+        "shot": "medium_close",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Theo",
+          "mark": "table_a",
+          "facing": "camera",
+          "pose": "shrug",
+          "face": "nervous",
+          "action": "talk_still"
+        }
+      ],
+      "emphasis": [
+        "yesterday"
+      ],
+      "hold": 0.5,
+      "transition": "cut"
+    },
+    {
+      "id": "s18",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "Under the bed were hundreds of notes.",
+      "camera": {
+        "shot": "wide",
+        "angle": "high",
+        "move": "pull_out",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Theo",
+          "mark": "bedside",
+          "facing": "camera",
+          "pose": "scared",
+          "face": "shocked",
+          "action": "idle"
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "hundreds"
+      ],
+      "place": [
+        {
+          "prop": "paper:HUNDREDS",
+          "mark": "center",
+          "id": "note_pile",
+          "scale": 4.2,
+          "pop_at": 1.2,
+          "dx": -0.6
+        }
+      ],
+      "transition": "flash"
+    },
+    {
+      "id": "s19",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "Every single one was written by me.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Theo",
+          "mark": "center",
+          "facing": "camera",
+          "pose": "hands_face",
+          "face": "cry",
+          "action": "cry"
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "me"
+      ],
+      "hold": 0.5,
+      "transition": "fade_black"
+    },
+    {
+      "id": "s20",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "So tonight, I'm leaving myself one last warning.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "pan_right",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Theo",
+          "mark": "desk",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "sad",
+          "action": "idle",
+          "props": [
+            "letter"
+          ]
+        }
+      ],
+      "dressing": "night",
+      "emphasis": [
+        "last"
+      ],
+      "transition": "cut"
+    },
+    {
+      "id": "s21",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "\"Wake up. It's the same day.\"",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Theo",
+          "mark": "center",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "worried",
+          "action": "shiver",
+          "props": [
+            "paper:SAME DAY"
+          ]
+        }
+      ],
+      "dressing": "night",
+      "emphasis": [
+        "same"
+      ],
+      "sfx": [
+        {
+          "at": 1.0,
+          "name": "drum_hit"
+        }
+      ],
+      "hold": 0.6,
+      "transition": "glitch"
+    },
+    {
+      "id": "s22",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "And this morning... I found a note under my bed.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Theo"
+      },
+      "cast": [
+        {
+          "name": "Theo",
+          "mark": "bedside",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "nervous",
+          "action": "idle",
+          "props": [
+            "paper:DAY ONE"
+          ]
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "note"
+      ],
+      "hold": 0.8,
+      "transition": "cut"
+    }
+  ],
+  "thumbnail": {
+    "shot": "s04",
+    "at": 1.2
+  },
+  "publish": {
+    "tiktok_caption": "in this town everyone forgets yesterday... and my notes keep changing 😱 (part 1)",
+    "youtube_title": "In This Town, Everyone Forgets Yesterday #shorts",
+    "youtube_description": "Theo finds a warning note under his bed every morning: don't trust the neighbor, don't open the basement, don't trust yesterday's me. Then he finds hundreds of notes, all written by himself.",
+    "hashtags": [
+      "#mystery",
+      "#timeloop",
+      "#creepy"
+    ],
+    "tags": [
+      "same day",
+      "time loop",
+      "forget yesterday",
+      "roblox mystery"
+    ]
+  }
+}
