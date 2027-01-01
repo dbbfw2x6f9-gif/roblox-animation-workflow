@@ -1,6 +1,9 @@
 name: Render episode
 
 # Rendering runs here on GitHub Actions (Blender 5.1.2, Eevee, software GL).
+# Speed scheme (Sam, 2027-01-01): preview first at 720x1280, QA, then final
+# 1080x1920; raw frames split across a 6-job matrix and merged; episodes
+# designed 30-45 s.
 # Trigger manually from the Actions tab, or push a change to render-request.json:
 #   {"episode": "episodes/test_engine", "final": false}
 # Optional repo secrets: ELEVENLABS_API_KEY (natural voices; falls back to
@@ -14,13 +17,12 @@ on:
         required: true
         default: "episodes/test_engine"
       final:
-        description: "Final 1080x1920 render + publish bundle"
+        description: "Final 1080x1920 render + publish bundle (default: 720x1280 preview)"
         type: boolean
         default: false
   push:
     paths:
       - "render-request.json"
-      - ".github/workflows/render.yml"
 
 permissions:
   contents: read
@@ -29,75 +31,201 @@ concurrency:
   group: render-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  BLENDER: /home/runner/blender-5.1.2-linux-x64/blender
+  LIBGL_ALWAYS_SOFTWARE: "1"
+  CHUNKS: "6"
+
 jobs:
-  render:
+  prep:
     runs-on: ubuntu-24.04
-    timeout-minutes: 350
+    timeout-minutes: 60
+    outputs:
+      episode: ${{ steps.req.outputs.episode }}
+      final: ${{ steps.req.outputs.final }}
+      quality: ${{ steps.req.outputs.quality }}
+      total_frames: ${{ steps.frames.outputs.total_frames }}
     steps:
       - uses: actions/checkout@v4
-
       - name: Resolve render request
         id: req
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "episode=${{ inputs.episode }}" >> "$GITHUB_OUTPUT"
-            echo "final=${{ inputs.final }}" >> "$GITHUB_OUTPUT"
+            EP="${{ inputs.episode }}"; FIN="${{ inputs.final }}"
           else
             EP=$(python3 -c "import json;print(json.load(open('render-request.json')).get('episode','episodes/test_engine'))")
             FIN=$(python3 -c "import json;print(str(json.load(open('render-request.json')).get('final',False)).lower())")
-            echo "episode=$EP" >> "$GITHUB_OUTPUT"
-            echo "final=$FIN" >> "$GITHUB_OUTPUT"
           fi
-
+          echo "episode=$EP" >> "$GITHUB_OUTPUT"
+          echo "final=$FIN" >> "$GITHUB_OUTPUT"
+          if [ "$FIN" = "true" ]; then echo "quality=final" >> "$GITHUB_OUTPUT";
+          else echo "quality=preview" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-
       - name: System libraries for headless Blender/Eevee
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq libegl1 libgl1 libxkbcommon0 libsm6 \
             libxrender1 libxfixes3 libxi6 libxrandr2 libxxf86vm1 ffmpeg
-
       - name: Cache Blender 5.1.2
         id: blender-cache
         uses: actions/cache@v4
         with:
           path: ~/blender-5.1.2-linux-x64
           key: blender-5.1.2-linux-x64
-
       - name: Download Blender 5.1.2
         if: steps.blender-cache.outputs.cache-hit != 'true'
         run: |
           curl -L -o /tmp/blender.tar.xz \
             https://mirrors.ocf.berkeley.edu/blender/release/Blender5.1/blender-5.1.2-linux-x64.tar.xz
           tar -xf /tmp/blender.tar.xz -C ~
-
       - name: Install Python dependencies
         run: pip install -r requirements.txt
-
-      - name: Verify environment
+      - name: Validate, voice, build, contact sheet
         env:
-          BLENDER: /home/runner/blender-5.1.2-linux-x64/blender
-        run: |
-          "$BLENDER" --version | head -1
-          python pipeline/vocab.py > /tmp/vocab.txt && head -5 /tmp/vocab.txt
-          python pipeline/validate.py "${{ steps.req.outputs.episode }}"
-
-      - name: Render episode
-        env:
-          BLENDER: /home/runner/blender-5.1.2-linux-x64/blender
-          LIBGL_ALWAYS_SOFTWARE: "1"
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
         run: |
-          if [ "${{ steps.req.outputs.final }}" = "true" ]; then
-            python pipeline/make.py "${{ steps.req.outputs.episode }}" --final
-          else
-            python pipeline/make.py "${{ steps.req.outputs.episode }}"
-          fi
+          "$BLENDER" --version | head -1
+          python pipeline/make.py "${{ steps.req.outputs.episode }}" --only validate,voice,build,sheet
+      - name: Total frames
+        id: frames
+        run: |
+          TF=$(python3 -c "import json;print(json.load(open('${{ steps.req.outputs.episode }}/timing.json'))['total_frames'])")
+          echo "total_frames=$TF" >> "$GITHUB_OUTPUT"
+          echo "total_frames=$TF"
+      - name: Upload prep artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: prep-${{ github.run_number }}
+          retention-days: 7
+          path: |
+            ${{ steps.req.outputs.episode }}/*.blend
+            ${{ steps.req.outputs.episode }}/shots.json
+            ${{ steps.req.outputs.episode }}/timing.json
+            ${{ steps.req.outputs.episode }}/audio/**
+            ${{ steps.req.outputs.episode }}/render/contact_sheet.png
+            ${{ steps.req.outputs.episode }}/render/sheet/*.png
+            ${{ steps.req.outputs.episode }}/render/logs/*.log
 
+  render-chunk:
+    needs: prep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - name: System libraries for headless Blender/Eevee
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libxkbcommon0 libsm6 \
+            libxrender1 libxfixes3 libxi6 libxrandr2 libxxf86vm1 ffmpeg
+      - name: Cache Blender 5.1.2
+        id: blender-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/blender-5.1.2-linux-x64
+          key: blender-5.1.2-linux-x64
+      - name: Download Blender 5.1.2
+        if: steps.blender-cache.outputs.cache-hit != 'true'
+        run: |
+          curl -L -o /tmp/blender.tar.xz \
+            https://mirrors.ocf.berkeley.edu/blender/release/Blender5.1/blender-5.1.2-linux-x64.tar.xz
+          tar -xf /tmp/blender.tar.xz -C ~
+      - name: Download prep artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: prep-${{ github.run_number }}
+      - name: Render frame chunk
+        run: |
+          EP="${{ needs.prep.outputs.episode }}"
+          TF="${{ needs.prep.outputs.total_frames }}"
+          Q="${{ needs.prep.outputs.quality }}"
+          python3 - "$TF" "$CHUNKS" "${{ matrix.chunk }}" > /tmp/range.txt <<'PY'
+          import sys
+          tf, n, i = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
+          per = (tf + n - 1) // n
+          start = i * per + 1
+          end = min(tf, (i + 1) * per)
+          print(start, end)
+          PY
+          read START END < /tmp/range.txt
+          echo "chunk ${{ matrix.chunk }}: frames $START-$END of $TF ($Q)"
+          if [ "$START" -gt "$TF" ]; then echo "empty chunk, skipping"; exit 0; fi
+          BLEND=$(ls "$EP"/*.blend | head -1)
+          "$BLENDER" -b "$BLEND" --python pipeline/render.py -- raw "$Q" "$START" "$END" "raw_${Q}_chunk${{ matrix.chunk }}.mp4"
+          ls -lh "$EP/render/"
+      - name: Upload chunk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ github.run_number }}-${{ matrix.chunk }}
+          if-no-files-found: warn
+          retention-days: 7
+          path: ${{ needs.prep.outputs.episode }}/render/raw_*_chunk${{ matrix.chunk }}.mp4
+
+  merge:
+    needs: [prep, render-chunk]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: System libraries for headless Blender/Eevee
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libxkbcommon0 libsm6 \
+            libxrender1 libxfixes3 libxi6 libxrandr2 libxxf86vm1 ffmpeg
+      - name: Cache Blender 5.1.2
+        id: blender-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/blender-5.1.2-linux-x64
+          key: blender-5.1.2-linux-x64
+      - name: Download Blender 5.1.2
+        if: steps.blender-cache.outputs.cache-hit != 'true'
+        run: |
+          curl -L -o /tmp/blender.tar.xz \
+            https://mirrors.ocf.berkeley.edu/blender/release/Blender5.1/blender-5.1.2-linux-x64.tar.xz
+          tar -xf /tmp/blender.tar.xz -C ~
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+      - name: Download prep artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: prep-${{ github.run_number }}
+      - name: Download chunk artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-${{ github.run_number }}-*
+          merge-multiple: true
+      - name: Merge chunks and edit
+        run: |
+          EP="${{ needs.prep.outputs.episode }}"
+          Q="${{ needs.prep.outputs.quality }}"
+          ls -lh "$EP/render/"
+          : > /tmp/concat.txt
+          for i in 0 1 2 3 4 5; do
+            F="$EP/render/raw_${Q}_chunk${i}.mp4"
+            if [ -f "$F" ]; then echo "file '$PWD/$F'" >> /tmp/concat.txt; fi
+          done
+          cat /tmp/concat.txt
+          ffmpeg -y -v error -f concat -safe 0 -i /tmp/concat.txt \
+            -c:v libx264 -pix_fmt yuv420p -crf 16 "$EP/render/raw_${Q}.mp4"
+          ffprobe -v error -show_entries stream=width,height,nb_frames \
+            -show_entries format=duration -of default=noprint_wrappers=1 "$EP/render/raw_${Q}.mp4"
+          if [ "${{ needs.prep.outputs.final }}" = "true" ]; then
+            python pipeline/make.py "$EP" --final --only edit,thumb,publish
+          else
+            python pipeline/make.py "$EP" --only edit
+          fi
       - name: Upload render artifacts
         if: always()
         uses: actions/upload-artifact@v4
