@@ -30,7 +30,8 @@
           "facing": "camera",
           "pose": "explain",
           "face": "nervous",
-          "action": "talk_still"
+          "action": "talk_still",
+          "dy": 1.6
         }
       ],
       "emphasis": [
@@ -139,7 +140,7 @@
       "speaker": "narrator",
       "text": "My neighbor Max waved like nothing was wrong.",
       "camera": {
-        "shot": "medium",
+        "shot": "wide",
         "angle": "eye",
         "move": "static",
         "target": "Theo"
@@ -147,12 +148,12 @@
       "cast": [
         {
           "name": "Max",
-          "mark": "sidewalk_b",
+          "mark": "sidewalk_a",
           "facing": "Theo",
           "pose": "wave",
           "face": "grin",
           "action": "wave",
-          "dx": -1.7
+          "dx": 0
         },
         {
           "name": "Theo",
@@ -161,7 +162,7 @@
           "pose": "scared",
           "face": "nervous",
           "action": "idle",
-          "dx": 1.3
+          "dx": 0
         }
       ],
       "emphasis": [
@@ -175,7 +176,7 @@
       "speaker": "Max",
       "text": "Morning, Theo! Sleep well last night?",
       "camera": {
-        "shot": "medium",
+        "shot": "wide",
         "angle": "eye",
         "move": "static",
         "target": "Max"
@@ -183,12 +184,12 @@
       "cast": [
         {
           "name": "Max",
-          "mark": "sidewalk_b",
+          "mark": "sidewalk_a",
           "facing": "camera",
           "pose": "explain",
           "face": "grin",
           "action": "talk",
-          "dx": -1.4
+          "dx": 0
         },
         {
           "name": "Theo",
@@ -197,7 +198,7 @@
           "pose": "arms_crossed",
           "face": "nervous",
           "action": "idle",
-          "dx": 1.8
+          "dx": 0
         }
       ],
       "emphasis": [
@@ -371,9 +372,9 @@
           "prop": "sign:BASEMENT",
           "mark": "center",
           "id": "basement_sign",
-          "scale": 2.2,
+          "scale": 1.7,
           "dy": 0.6,
-          "dx": 2.0
+          "dx": 1.35
         }
       ],
       "fx": [
@@ -492,17 +493,17 @@
           "id": "n1",
           "scale": 1.0,
           "dx": -0.95,
-          "z": 1.35,
-          "dy": -0.6
+          "z": 1.75,
+          "dy": -0.25
         },
         {
           "prop": "paper:BASEMENT",
           "mark": "desk",
           "id": "n2",
           "scale": 1.0,
-          "z": 1.35,
+          "z": 1.75,
           "dx": 0,
-          "dy": -0.6
+          "dy": -0.25
         },
         {
           "prop": "paper:NOT ME",
@@ -510,8 +511,8 @@
           "id": "n3",
           "scale": 1.0,
           "dx": 0.95,
-          "z": 1.35,
-          "dy": -0.6
+          "z": 1.75,
+          "dy": -0.25
         }
       ],
       "transition": "cut"
@@ -560,7 +561,7 @@
           "name": "Mom",
           "mark": "table_front",
           "facing": "camera",
-          "pose": "arms_crossed",
+          "pose": "explain",
           "face": "neutral",
           "action": "talk_still"
         }
@@ -634,9 +635,9 @@
           "prop": "paper:HUNDREDS",
           "mark": "center",
           "id": "note_pile",
-          "scale": 3.2,
-          "pop_at": 1.2,
-          "dx": -2.1,
+          "scale": 2.6,
+          "pop_at": 0.3,
+          "dx": -1.15,
           "dy": 0,
           "z": 0
         }
@@ -796,6 +797,9 @@
     "captions": {
       "size": 92,
       "y": 0.2
+    },
+    "end_card": {
+      "show": false
     }
   }
 }
