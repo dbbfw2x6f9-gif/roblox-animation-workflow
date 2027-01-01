@@ -367,16 +367,6 @@
       "emphasis": [
         "knocked"
       ],
-      "place": [
-        {
-          "prop": "sign:BASEMENT",
-          "mark": "center",
-          "id": "basement_sign",
-          "scale": 1.7,
-          "dy": 0.6,
-          "dx": 1.35
-        }
-      ],
       "fx": [
         {
           "type": "shake",
@@ -486,35 +476,6 @@
       "emphasis": [
         "three"
       ],
-      "place": [
-        {
-          "prop": "paper:NEIGHBOR",
-          "mark": "desk",
-          "id": "n1",
-          "scale": 1.0,
-          "dx": -0.95,
-          "z": 1.75,
-          "dy": -0.25
-        },
-        {
-          "prop": "paper:BASEMENT",
-          "mark": "desk",
-          "id": "n2",
-          "scale": 1.0,
-          "z": 1.75,
-          "dx": 0,
-          "dy": -0.25
-        },
-        {
-          "prop": "paper:NOT ME",
-          "mark": "desk",
-          "id": "n3",
-          "scale": 1.0,
-          "dx": 0.95,
-          "z": 1.75,
-          "dy": -0.25
-        }
-      ],
       "transition": "cut"
     },
     {
@@ -611,9 +572,9 @@
       "speaker": "narrator",
       "text": "Under the bed were hundreds of notes.",
       "camera": {
-        "shot": "wide",
-        "angle": "high",
-        "move": "static",
+        "shot": "medium",
+        "angle": "eye",
+        "move": "pull_out",
         "target": "Theo"
       },
       "cast": [
@@ -629,18 +590,6 @@
       "dressing": "day",
       "emphasis": [
         "hundreds"
-      ],
-      "place": [
-        {
-          "prop": "paper:HUNDREDS",
-          "mark": "center",
-          "id": "note_pile",
-          "scale": 2.6,
-          "pop_at": 0.3,
-          "dx": -1.15,
-          "dy": 0,
-          "z": 0
-        }
       ],
       "transition": "flash"
     },
