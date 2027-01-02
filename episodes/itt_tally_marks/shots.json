@@ -1,0 +1,525 @@
+{
+  "episode": "itt_tally_marks",
+  "format": "in_this_town",
+  "title": "In This Town, I Count The Days On My Arm",
+  "logline": "Max wakes with 99 tally marks on his arm and a mirror message counting his repeated days, until the count resets to one.",
+  "hook_title": "DAY 100 IN THIS TOWN",
+  "fps": 24,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "narrator": "Max",
+  "music": "tension",
+  "edit": {
+    "captions": {
+      "size": 92,
+      "y": 0.2
+    },
+    "end_card": {
+      "show": false
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "set": "street",
+      "speaker": "narrator",
+      "text": "In this town, everyone forgets yesterday.",
+      "camera": {
+        "shot": "wide",
+        "angle": "eye",
+        "move": "static",
+        "target": "Max"
+      },
+      "cast": [
+        {
+          "name": "Max",
+          "mark": "sidewalk_b",
+          "facing": "camera",
+          "pose": "explain",
+          "face": "nervous",
+          "action": "talk_still"
+        }
+      ],
+      "emphasis": [
+        "forgets"
+      ],
+      "transition": "cut"
+    },
+    {
+      "id": "s02",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "I woke up with tally marks on my arm.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Max"
+      },
+      "cast": [
+        {
+          "name": "Max",
+          "mark": "bedside",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "worried",
+          "action": "idle",
+          "dx": 0.55,
+          "props": [
+            "paper:|||||"
+          ]
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "tally"
+      ],
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "Ninety-nine lines. I don't remember drawing one.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Max"
+      },
+      "cast": [
+        {
+          "name": "Max",
+          "mark": "center",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "shocked",
+          "action": "idle",
+          "dx": 0.55,
+          "props": [
+            "paper:99"
+          ]
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "Ninety-nine"
+      ],
+      "hold": 0.4,
+      "transition": "flash"
+    },
+    {
+      "id": "s04",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "On my mirror, someone wrote: DAY 100.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "static",
+        "target": "Max"
+      },
+      "cast": [
+        {
+          "name": "Max",
+          "mark": "window",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "worried",
+          "action": "shiver",
+          "dx": 0.55,
+          "props": [
+            "sign:DAY 100"
+          ]
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "mirror"
+      ],
+      "sfx": [
+        {
+          "at": 1.8,
+          "name": "drum_hit"
+        }
+      ],
+      "hold": 0.4,
+      "transition": "cut"
+    },
+    {
+      "id": "s05",
+      "set": "classroom",
+      "speaker": "King",
+      "text": "Max, you're late. Again. For the hundredth day.",
+      "camera": {
+        "shot": "wide",
+        "angle": "eye",
+        "move": "static",
+        "target": "King"
+      },
+      "cast": [
+        {
+          "name": "King",
+          "mark": "teacher",
+          "facing": "Max",
+          "pose": "point",
+          "face": "confident",
+          "action": "talk_still"
+        },
+        {
+          "name": "Max",
+          "mark": "center",
+          "facing": "King",
+          "pose": "scared",
+          "face": "nervous",
+          "action": "idle"
+        }
+      ],
+      "emphasis": [
+        "hundredth"
+      ],
+      "hold": 0.4,
+      "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "set": "classroom",
+      "speaker": "narrator",
+      "text": "Everyone laughed like it was the first time.",
+      "camera": {
+        "shot": "wide",
+        "angle": "eye",
+        "move": "static",
+        "target": "Max"
+      },
+      "cast": [
+        {
+          "name": "Max",
+          "mark": "center",
+          "facing": "camera",
+          "pose": "shrug",
+          "face": "nervous",
+          "action": "idle"
+        },
+        {
+          "name": "Noob",
+          "mark": "desk_5",
+          "facing": "Max",
+          "pose": "celebrate",
+          "face": "laugh",
+          "action": "laugh"
+        }
+      ],
+      "emphasis": [
+        "first"
+      ],
+      "transition": "cut"
+    },
+    {
+      "id": "s07",
+      "set": "street",
+      "speaker": "Noob",
+      "text": "Dude, you say that every single morning.",
+      "camera": {
+        "shot": "wide",
+        "angle": "eye",
+        "move": "static",
+        "target": "Noob"
+      },
+      "cast": [
+        {
+          "name": "Noob",
+          "mark": "sidewalk_a",
+          "facing": "Max",
+          "pose": "explain",
+          "face": "grin",
+          "action": "talk_still"
+        },
+        {
+          "name": "Max",
+          "mark": "sidewalk_b",
+          "facing": "Noob",
+          "pose": "scared",
+          "face": "nervous",
+          "action": "idle"
+        }
+      ],
+      "emphasis": [
+        "every"
+      ],
+      "hold": 0.4,
+      "transition": "cut"
+    },
+    {
+      "id": "s08",
+      "set": "street",
+      "speaker": "narrator",
+      "text": "Every morning? This was my first day here!",
+      "camera": {
+        "shot": "medium_close",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Max"
+      },
+      "cast": [
+        {
+          "name": "Max",
+          "mark": "sidewalk_b",
+          "facing": "camera",
+          "pose": "hands_face",
+          "face": "shocked",
+          "action": "idle"
+        }
+      ],
+      "emphasis": [
+        "first"
+      ],
+      "hold": 0.5,
+      "transition": "flash"
+    },
+    {
+      "id": "s09",
+      "set": "kitchen",
+      "speaker": "Dad",
+      "text": "Son, you've lived here for years.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Dad"
+      },
+      "cast": [
+        {
+          "name": "Dad",
+          "mark": "table_front",
+          "facing": "camera",
+          "pose": "explain",
+          "face": "neutral",
+          "action": "talk_still",
+          "dx": 0.9
+        }
+      ],
+      "emphasis": [
+        "years"
+      ],
+      "sfx": [
+        {
+          "at": 1.4,
+          "name": "record_scratch"
+        }
+      ],
+      "hold": 0.4,
+      "transition": "cut"
+    },
+    {
+      "id": "s10",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "That night, I added one more tally myself.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "static",
+        "target": "Max"
+      },
+      "cast": [
+        {
+          "name": "Max",
+          "mark": "center",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "sad",
+          "action": "idle",
+          "dx": 0.55,
+          "props": [
+            "paper:100"
+          ]
+        }
+      ],
+      "dressing": "night",
+      "emphasis": [
+        "myself"
+      ],
+      "transition": "fade_black"
+    },
+    {
+      "id": "s11",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "Next morning, my whole arm was full.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Max"
+      },
+      "cast": [
+        {
+          "name": "Max",
+          "mark": "bedside",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "shocked",
+          "action": "shiver",
+          "dx": 0.55,
+          "props": [
+            "paper:FULL"
+          ]
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "full"
+      ],
+      "hold": 0.4,
+      "transition": "cut"
+    },
+    {
+      "id": "s12",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "The mirror had a new message: STOP COUNTING.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "static",
+        "target": "Max"
+      },
+      "cast": [
+        {
+          "name": "Max",
+          "mark": "window",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "worried",
+          "action": "shiver",
+          "dx": 0.55,
+          "props": [
+            "sign:STOP COUNTING"
+          ]
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "stop"
+      ],
+      "sfx": [
+        {
+          "at": 2.0,
+          "name": "drum_hit"
+        }
+      ],
+      "hold": 0.5,
+      "transition": "flash"
+    },
+    {
+      "id": "s13",
+      "set": "street",
+      "speaker": "narrator",
+      "text": "So I ran. Past the town sign. Past everything.",
+      "camera": {
+        "shot": "wide",
+        "angle": "eye",
+        "move": "pan_right",
+        "target": "Max"
+      },
+      "cast": [
+        {
+          "name": "Max",
+          "mark": "sidewalk_b",
+          "facing": "right",
+          "pose": "run",
+          "face": "worried",
+          "action": "run_to",
+          "to": "sidewalk_c"
+        }
+      ],
+      "dressing": "sunset",
+      "emphasis": [
+        "ran"
+      ],
+      "transition": "whip"
+    },
+    {
+      "id": "s14",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "But I woke up in my bed again.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Max"
+      },
+      "cast": [
+        {
+          "name": "Max",
+          "mark": "bedside",
+          "facing": "camera",
+          "pose": "scared",
+          "face": "shocked",
+          "action": "idle"
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "again"
+      ],
+      "hold": 0.5,
+      "transition": "glitch"
+    },
+    {
+      "id": "s15",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "And on my arm... one single tally.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Max"
+      },
+      "cast": [
+        {
+          "name": "Max",
+          "mark": "center",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "cry",
+          "action": "idle",
+          "dx": 0.55,
+          "props": [
+            "paper:DAY 1"
+          ]
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "one"
+      ],
+      "hold": 0.8,
+      "transition": "cut"
+    }
+  ],
+  "thumbnail": {
+    "shot": "s04",
+    "at": 1.2
+  },
+  "publish": {
+    "tiktok_caption": "day 100 in the town where everyone forgets yesterday 😱",
+    "youtube_title": "In This Town, I Count The Days On My Arm #shorts",
+    "youtube_description": "Max wakes up with 99 tally marks on his arm. His mirror says DAY 100. Everyone else acts like it's the first day, every day.",
+    "hashtags": [
+      "#mystery",
+      "#timeloop",
+      "#creepy"
+    ],
+    "tags": [
+      "tally marks",
+      "day 100",
+      "roblox mystery"
+    ]
+  }
+}
