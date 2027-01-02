@@ -1,0 +1,555 @@
+{
+  "episode": "itt_tomorrow_photo",
+  "format": "in_this_town",
+  "title": "In This Town, My Phone Shows Tomorrow",
+  "logline": "Lily's phone shows photos from tomorrow, sent by an older version of herself trapped in the loop.",
+  "hook_title": "MY PHONE SHOWS TOMORROW",
+  "fps": 24,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "narrator": "Lily",
+  "music": "tension",
+  "characters": {
+    "OlderLily": {
+      "base": "Lily",
+      "hair": [
+        0.75,
+        0.75,
+        0.78
+      ],
+      "hair_style": "long",
+      "top": [
+        0.35,
+        0.35,
+        0.55
+      ],
+      "voice": [
+        "en-US-JennyNeural",
+        "-12%",
+        "-8Hz"
+      ]
+    }
+  },
+  "edit": {
+    "captions": {
+      "size": 92,
+      "y": 0.2
+    },
+    "end_card": {
+      "show": false
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "set": "street",
+      "speaker": "narrator",
+      "text": "In this town, everyone forgets yesterday.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "static",
+        "target": "Lily"
+      },
+      "cast": [
+        {
+          "name": "Lily",
+          "mark": "sidewalk_b",
+          "facing": "camera",
+          "pose": "explain",
+          "face": "nervous",
+          "action": "talk_still",
+          "dy": 1.2
+        }
+      ],
+      "emphasis": [
+        "forgets"
+      ],
+      "transition": "cut"
+    },
+    {
+      "id": "s02",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "But my phone remembers tomorrow.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Lily"
+      },
+      "cast": [
+        {
+          "name": "Lily",
+          "mark": "bedside",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "worried",
+          "action": "idle",
+          "dx": 0.55,
+          "props": [
+            "phone"
+          ]
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "tomorrow"
+      ],
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "This morning, it showed a photo from tomorrow.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Lily"
+      },
+      "cast": [
+        {
+          "name": "Lily",
+          "mark": "center",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "shocked",
+          "action": "idle",
+          "dx": 0.55,
+          "props": [
+            "phone"
+          ]
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "photo"
+      ],
+      "sfx": [
+        {
+          "at": 1.4,
+          "name": "ding"
+        }
+      ],
+      "transition": "flash"
+    },
+    {
+      "id": "s04",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "In the photo, I was holding a sign: RUN.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "static",
+        "target": "Lily"
+      },
+      "cast": [
+        {
+          "name": "Lily",
+          "mark": "center",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "worried",
+          "action": "shiver",
+          "dx": 0.55,
+          "props": [
+            "sign:RUN"
+          ]
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "run"
+      ],
+      "sfx": [
+        {
+          "at": 1.8,
+          "name": "drum_hit"
+        }
+      ],
+      "hold": 0.4,
+      "transition": "cut"
+    },
+    {
+      "id": "s05",
+      "set": "street",
+      "speaker": "Officer",
+      "text": "Lily, have you seen this girl?",
+      "camera": {
+        "shot": "wide",
+        "angle": "eye",
+        "move": "static",
+        "target": "Officer"
+      },
+      "cast": [
+        {
+          "name": "Officer",
+          "mark": "sidewalk_a",
+          "facing": "Lily",
+          "pose": "hold",
+          "face": "neutral",
+          "action": "talk_still",
+          "props": [
+            "paper:???"
+          ]
+        },
+        {
+          "name": "Lily",
+          "mark": "sidewalk_b",
+          "facing": "Officer",
+          "pose": "scared",
+          "face": "nervous",
+          "action": "idle"
+        }
+      ],
+      "emphasis": [
+        "girl"
+      ],
+      "hold": 0.4,
+      "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "set": "street",
+      "speaker": "narrator",
+      "text": "The girl in his photo... was me.",
+      "camera": {
+        "shot": "medium_close",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Lily"
+      },
+      "cast": [
+        {
+          "name": "Lily",
+          "mark": "sidewalk_b",
+          "facing": "camera",
+          "pose": "hands_face",
+          "face": "shocked",
+          "action": "idle"
+        }
+      ],
+      "emphasis": [
+        "me"
+      ],
+      "hold": 0.5,
+      "transition": "flash"
+    },
+    {
+      "id": "s07",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "So I locked my phone in a drawer all night.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "static",
+        "target": "Lily"
+      },
+      "cast": [
+        {
+          "name": "Lily",
+          "mark": "desk",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "sad",
+          "action": "idle",
+          "props": [
+            "phone"
+          ]
+        }
+      ],
+      "dressing": "night",
+      "emphasis": [
+        "locked"
+      ],
+      "transition": "fade_black"
+    },
+    {
+      "id": "s08",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "Next morning, there was a new photo.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Lily"
+      },
+      "cast": [
+        {
+          "name": "Lily",
+          "mark": "bedside",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "shocked",
+          "action": "idle",
+          "dx": 0.55,
+          "props": [
+            "phone"
+          ]
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "new"
+      ],
+      "sfx": [
+        {
+          "at": 1.2,
+          "name": "ding"
+        }
+      ],
+      "transition": "cut"
+    },
+    {
+      "id": "s09",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "Me, crying, holding another sign.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "static",
+        "target": "Lily"
+      },
+      "cast": [
+        {
+          "name": "Lily",
+          "mark": "center",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "cry",
+          "action": "idle",
+          "dx": 0.55,
+          "props": [
+            "sign:DON'T ANSWER"
+          ]
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "crying"
+      ],
+      "hold": 0.4,
+      "transition": "cut"
+    },
+    {
+      "id": "s10",
+      "set": "kitchen",
+      "speaker": "Mom",
+      "text": "You get these photos every year, sweetie.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Mom"
+      },
+      "cast": [
+        {
+          "name": "Mom",
+          "mark": "table_front",
+          "facing": "camera",
+          "pose": "explain",
+          "face": "neutral",
+          "action": "talk_still"
+        }
+      ],
+      "emphasis": [
+        "every"
+      ],
+      "sfx": [
+        {
+          "at": 1.6,
+          "name": "record_scratch"
+        }
+      ],
+      "hold": 0.4,
+      "transition": "cut"
+    },
+    {
+      "id": "s11",
+      "set": "kitchen",
+      "speaker": "narrator",
+      "text": "Every year? I only got this phone yesterday!",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Lily"
+      },
+      "cast": [
+        {
+          "name": "Lily",
+          "mark": "center",
+          "facing": "camera",
+          "pose": "shrug",
+          "face": "nervous",
+          "action": "talk_still"
+        }
+      ],
+      "emphasis": [
+        "yesterday"
+      ],
+      "hold": 0.4,
+      "transition": "cut"
+    },
+    {
+      "id": "s12",
+      "set": "street",
+      "speaker": "narrator",
+      "text": "Then I saw her across the street. Older. Scared.",
+      "camera": {
+        "shot": "wide",
+        "angle": "eye",
+        "move": "static",
+        "target": "Lily"
+      },
+      "cast": [
+        {
+          "name": "Lily",
+          "mark": "sidewalk_b",
+          "facing": "OlderLily",
+          "pose": "scared",
+          "face": "shocked",
+          "action": "idle"
+        },
+        {
+          "name": "OlderLily",
+          "mark": "sidewalk_a",
+          "facing": "Lily",
+          "pose": "scared",
+          "face": "worried",
+          "action": "shiver"
+        }
+      ],
+      "dressing": "sunset",
+      "emphasis": [
+        "older"
+      ],
+      "transition": "flash"
+    },
+    {
+      "id": "s13",
+      "set": "street",
+      "speaker": "OlderLily",
+      "text": "Don't send the last photo, Lily.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "OlderLily"
+      },
+      "cast": [
+        {
+          "name": "OlderLily",
+          "mark": "sidewalk_a",
+          "facing": "camera",
+          "pose": "stop",
+          "face": "worried",
+          "action": "talk_still"
+        }
+      ],
+      "dressing": "sunset",
+      "emphasis": [
+        "last"
+      ],
+      "hold": 0.5,
+      "transition": "glitch"
+    },
+    {
+      "id": "s14",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "But my finger was already pressing send.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Lily"
+      },
+      "cast": [
+        {
+          "name": "Lily",
+          "mark": "center",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "cry",
+          "action": "shiver",
+          "dx": 0.55,
+          "props": [
+            "phone"
+          ]
+        }
+      ],
+      "dressing": "night",
+      "emphasis": [
+        "send"
+      ],
+      "sfx": [
+        {
+          "at": 1.6,
+          "name": "ding"
+        }
+      ],
+      "hold": 0.5,
+      "transition": "glitch"
+    },
+    {
+      "id": "s15",
+      "set": "bedroom",
+      "speaker": "narrator",
+      "text": "And this morning... a photo from tomorrow.",
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "move": "push_in",
+        "target": "Lily"
+      },
+      "cast": [
+        {
+          "name": "Lily",
+          "mark": "bedside",
+          "facing": "camera",
+          "pose": "hold",
+          "face": "nervous",
+          "action": "idle",
+          "dx": 0.55,
+          "props": [
+            "phone"
+          ]
+        }
+      ],
+      "dressing": "day",
+      "emphasis": [
+        "tomorrow"
+      ],
+      "hold": 0.8,
+      "transition": "cut"
+    }
+  ],
+  "thumbnail": {
+    "shot": "s04",
+    "at": 1.2
+  },
+  "publish": {
+    "tiktok_caption": "my phone shows photos from tomorrow... and future me is warning me 😱",
+    "youtube_title": "In This Town, My Phone Shows Tomorrow #shorts",
+    "youtube_description": "Lily wakes up to a photo dated tomorrow: herself holding a sign that says RUN. The photos keep coming, and the sender is an older version of herself.",
+    "hashtags": [
+      "#mystery",
+      "#timeloop",
+      "#creepy"
+    ],
+    "tags": [
+      "phone from tomorrow",
+      "future photo",
+      "roblox mystery"
+    ]
+  }
+}
