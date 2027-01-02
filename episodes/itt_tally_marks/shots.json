@@ -155,7 +155,7 @@
       "text": "Max, you're late. Again. For the hundredth day.",
       "camera": {
         "shot": "wide",
-        "angle": "eye",
+        "angle": "high",
         "move": "static",
         "target": "King"
       },
@@ -189,8 +189,8 @@
       "speaker": "narrator",
       "text": "Everyone laughed like it was the first time.",
       "camera": {
-        "shot": "medium",
-        "angle": "eye",
+        "shot": "wide",
+        "angle": "high",
         "move": "static",
         "target": "Max"
       },
@@ -293,7 +293,7 @@
       "cast": [
         {
           "name": "Dad",
-          "mark": "center",
+          "mark": "fridge",
           "facing": "camera",
           "pose": "explain",
           "face": "neutral",
@@ -420,9 +420,9 @@
       "speaker": "narrator",
       "text": "So I ran. Past the town sign. Past everything.",
       "camera": {
-        "shot": "wide",
+        "shot": "medium",
         "angle": "eye",
-        "move": "track",
+        "move": "static",
         "target": "Max"
       },
       "cast": [
@@ -432,8 +432,7 @@
           "facing": "right",
           "pose": "run",
           "face": "worried",
-          "action": "run_to",
-          "to": "sidewalk_c"
+          "action": "idle"
         }
       ],
       "dressing": "sunset",
