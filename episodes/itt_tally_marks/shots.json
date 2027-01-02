@@ -18,6 +18,9 @@
     },
     "end_card": {
       "show": false
+    },
+    "title_card": {
+      "seconds": 1.8
     }
   },
   "shots": [
@@ -150,19 +153,19 @@
     },
     {
       "id": "s05",
-      "set": "classroom",
+      "set": "street",
       "speaker": "King",
       "text": "Max, you're late. Again. For the hundredth day.",
       "camera": {
         "shot": "wide",
-        "angle": "high",
+        "angle": "eye",
         "move": "static",
         "target": "King"
       },
       "cast": [
         {
           "name": "King",
-          "mark": "board",
+          "mark": "sidewalk_a",
           "facing": "Max",
           "pose": "point",
           "face": "confident",
@@ -170,7 +173,7 @@
         },
         {
           "name": "Max",
-          "mark": "door",
+          "mark": "sidewalk_b",
           "facing": "King",
           "pose": "scared",
           "face": "nervous",
@@ -185,19 +188,19 @@
     },
     {
       "id": "s06",
-      "set": "classroom",
+      "set": "street",
       "speaker": "narrator",
       "text": "Everyone laughed like it was the first time.",
       "camera": {
         "shot": "wide",
-        "angle": "high",
+        "angle": "eye",
         "move": "static",
         "target": "Max"
       },
       "cast": [
         {
           "name": "Max",
-          "mark": "center",
+          "mark": "sidewalk_b",
           "facing": "camera",
           "pose": "shrug",
           "face": "nervous",
@@ -205,11 +208,11 @@
         },
         {
           "name": "Noob",
-          "mark": "desk_1",
+          "mark": "sidewalk_a",
           "facing": "Max",
           "pose": "celebrate",
           "face": "laugh",
-          "action": "laugh"
+          "action": "celebrate"
         }
       ],
       "emphasis": [
@@ -258,9 +261,9 @@
       "speaker": "narrator",
       "text": "Every morning? This was my first day here!",
       "camera": {
-        "shot": "medium_close",
+        "shot": "medium",
         "angle": "eye",
-        "move": "push_in",
+        "move": "static",
         "target": "Max"
       },
       "cast": [
@@ -429,10 +432,10 @@
         {
           "name": "Max",
           "mark": "sidewalk_b",
-          "facing": "right",
+          "facing": "camera",
           "pose": "run",
           "face": "worried",
-          "action": "idle"
+          "action": "gestures"
         }
       ],
       "dressing": "sunset",
