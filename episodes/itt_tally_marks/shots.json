@@ -162,7 +162,7 @@
       "cast": [
         {
           "name": "King",
-          "mark": "teacher",
+          "mark": "board",
           "facing": "Max",
           "pose": "point",
           "face": "confident",
@@ -170,7 +170,7 @@
         },
         {
           "name": "Max",
-          "mark": "center",
+          "mark": "door",
           "facing": "King",
           "pose": "scared",
           "face": "nervous",
@@ -189,7 +189,7 @@
       "speaker": "narrator",
       "text": "Everyone laughed like it was the first time.",
       "camera": {
-        "shot": "wide",
+        "shot": "medium",
         "angle": "eye",
         "move": "static",
         "target": "Max"
@@ -205,7 +205,7 @@
         },
         {
           "name": "Noob",
-          "mark": "desk_5",
+          "mark": "desk_1",
           "facing": "Max",
           "pose": "celebrate",
           "face": "laugh",
@@ -293,7 +293,7 @@
       "cast": [
         {
           "name": "Dad",
-          "mark": "table_front",
+          "mark": "center",
           "facing": "camera",
           "pose": "explain",
           "face": "neutral",
@@ -422,7 +422,7 @@
       "camera": {
         "shot": "wide",
         "angle": "eye",
-        "move": "pan_right",
+        "move": "track",
         "target": "Max"
       },
       "cast": [
