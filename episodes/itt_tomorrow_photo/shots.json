@@ -48,7 +48,7 @@
       "speaker": "narrator",
       "text": "In this town, everyone forgets yesterday.",
       "camera": {
-        "shot": "medium",
+        "shot": "wide",
         "angle": "eye",
         "move": "static",
         "target": "Lily"
@@ -60,8 +60,7 @@
           "facing": "camera",
           "pose": "explain",
           "face": "nervous",
-          "action": "talk_still",
-          "dy": 1.2
+          "action": "talk_still"
         }
       ],
       "emphasis": [
@@ -254,14 +253,15 @@
       "cast": [
         {
           "name": "Lily",
-          "mark": "desk",
+          "mark": "center",
           "facing": "camera",
           "pose": "hold",
           "face": "sad",
           "action": "idle",
           "props": [
             "phone"
-          ]
+          ],
+          "dx": 0.55
         }
       ],
       "dressing": "night",
@@ -357,7 +357,8 @@
           "facing": "camera",
           "pose": "explain",
           "face": "neutral",
-          "action": "talk_still"
+          "action": "talk_still",
+          "dx": 0.9
         }
       ],
       "emphasis": [
